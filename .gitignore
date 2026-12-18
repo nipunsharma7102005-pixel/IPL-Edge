@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Test and analysis artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Temporary files and local logs
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.log
+*~
+
+# Streamlit and local configuration
+.streamlit/secrets.toml
+
+# Local environment variables and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Dataset inputs and generated outputs (keep directory placeholders)
+/Data/raw/*
+!/Data/raw/.gitkeep
+/Data/processed/*
+!/Data/processed/.gitkeep
+/Data/analytical/*
+!/Data/analytical/.gitkeep
+
+# Operating-system files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,134 @@
+-- IPL Edge Power BI measures.
+-- Create each measure with Modeling > New measure; see README.md for details.
+
+-- Counts distinct match IDs so bridge/innings rows cannot inflate match totals.
+Total Matches =
+VAR TeamMatchIDs = VALUES(FactTeamMatch[MatchID])
+RETURN
+    IF(
+        ISFILTERED(DimTeam[TeamName]),
+        CALCULATE(
+            DISTINCTCOUNT(FactMatches[MatchID]),
+            TREATAS(TeamMatchIDs, FactMatches[MatchID])
+        ),
+        DISTINCTCOUNT(FactMatches[MatchID])
+    )
+
+Total Teams =
+    DISTINCTCOUNT(DimTeam[TeamKey])
+
+Total Seasons =
+    DISTINCTCOUNT(DimSeason[SeasonYear])
+
+-- Averages the match's first regular innings score; blank innings are ignored.
+Average First Innings Score =
+VAR TeamMatchIDs = VALUES(FactTeamMatch[MatchID])
+RETURN
+    IF(
+        ISFILTERED(DimTeam[TeamName]),
+        CALCULATE(
+            AVERAGE(FactMatches[FirstInningsRuns]),
+            TREATAS(TeamMatchIDs, FactMatches[MatchID])
+        ),
+        AVERAGE(FactMatches[FirstInningsRuns])
+    )
+
+-- Match total includes extras and excludes Super Overs.
+Total Match Runs =
+    SUM(FactTeamInnings[Runs])
+
+-- Batter runs exclude extras; they are not the same measure as team runs.
+Total Runs =
+    SUM(FactBatting[Runs])
+
+-- Weighted aggregate: total batter runs / actual dismissals, not average of rates.
+Average Batting Average =
+    DIVIDE(
+        SUM(FactBatting[Runs]),
+        SUM(FactBatting[TimesDismissed])
+    )
+
+-- Weighted aggregate: total batter runs / balls faced * 100.
+Average Strike Rate =
+    DIVIDE(
+        SUM(FactBatting[Runs]) * 100,
+        SUM(FactBatting[BallsFaced])
+    )
+
+Total Sixes =
+    SUM(FactBatting[Sixes])
+
+Total Fours =
+    SUM(FactBatting[Fours])
+
+Highest Individual Score =
+    MAX(FactBatting[HighestScore])
+
+Total Wickets =
+    SUM(FactBowling[Wickets])
+
+-- Weighted aggregate: bowler runs conceded / legal balls * 6.
+Average Economy =
+    DIVIDE(
+        SUM(FactBowling[RunsConceded]) * 6,
+        SUM(FactBowling[LegalBallsBowled])
+    )
+
+-- Weighted aggregate: bowler runs conceded / bowler-credited wickets.
+Average Bowling Average =
+    DIVIDE(
+        SUM(FactBowling[RunsConceded]),
+        SUM(FactBowling[Wickets])
+    )
+
+Best Bowling Figures =
+VAR CandidateSpells =
+    ADDCOLUMNS(
+        FILTER(
+            FactBowling,
+            FactBowling[BestFiguresWickets] > 0
+        ),
+        "__PlayerName", RELATED(DimPlayer[PlayerName])
+    )
+VAR BestSpell =
+    TOPN(
+        1,
+        CandidateSpells,
+        FactBowling[BestFiguresWickets], DESC,
+        FactBowling[BestFiguresRunsConceded], ASC,
+        [__PlayerName], ASC
+    )
+RETURN
+    CONCATENATEX(
+        BestSpell,
+        [__PlayerName] & " "
+            & FORMAT(FactBowling[BestFiguresWickets], "0")
+            & "/"
+            & FORMAT(FactBowling[BestFiguresRunsConceded], "0"),
+        "; "
+    )
+
+Total Wins =
+    SUM(FactTeamMatch[IsWinner])
+
+Decided Team Matches =
+    CALCULATE(
+        DISTINCTCOUNT(FactTeamMatch[MatchID]),
+        FactTeamMatch[IsDecidedMatch] = 1
+    )
+
+Win Percentage =
+    DIVIDE(
+        [Total Wins],
+        [Decided Team Matches]
+    )
+
+-- Team wins under the current DimSeason filter context.
+Season-wise Wins =
+    [Total Wins]
+
+Total Losses =
+    SUM(FactTeamMatch[IsDecidedMatch]) - [Total Wins]
+
+Average Team Innings Score =
+    AVERAGE(FactTeamInnings[Runs])
