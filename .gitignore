@@ -37,13 +37,28 @@ temp/
 !.env.example
 .vscode/
 
-# Dataset inputs and generated outputs (keep directory placeholders)
+# Keep raw sources excluded; track only verified runtime data/artifacts.
 /Data/raw/*
 !/Data/raw/.gitkeep
 /Data/processed/*
 !/Data/processed/.gitkeep
+!/Data/processed/cleaned_matches.csv
+!/Data/processed/cleaned_deliveries.csv
+!/Data/processed/model_artifacts/
+!/Data/processed/model_artifacts/confusion_matrix.png
+!/Data/processed/model_artifacts/evaluation_metadata.json
+!/Data/processed/model_artifacts/feature_importance.csv
+!/Data/processed/model_artifacts/feature_importance.png
+!/Data/processed/model_artifacts/model_comparison.csv
+!/Data/processed/model_artifacts/pre_match_preprocessing_pipeline.joblib
+!/Data/processed/model_artifacts/pre_match_winner_model.joblib
 /Data/analytical/*
 !/Data/analytical/.gitkeep
+!/Data/analytical/batting_stats.csv
+!/Data/analytical/bowling_stats.csv
+!/Data/analytical/player_comparison.csv
+!/Data/analytical/season_stats.csv
+!/Data/analytical/team_stats.csv
 
 # Operating-system files
 Thumbs.db

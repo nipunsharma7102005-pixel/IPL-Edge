@@ -544,3 +544,60 @@ validation are pending; no deployment work was started.
 Phase 8 audit, reporting, and local integration testing are complete. No
 automated test failures remain. Oracle and Power BI application validation,
 PBIX creation, and deployment are explicitly pending external/manual work.
+
+## Phase 9 — Render deployment preparation
+
+### Repository and deployment inspection
+
+- Verified the working tree is clean on `main`; local HEAD and `origin/main`
+  both match `2697e8cdd4707f3f2761e0ca02913605af2d12bc`.
+- Inspected `app.py`, `requirements.txt`, `.gitignore`, dashboard loaders,
+  all nine dashboard routes, data/model path constants, local data files, and
+  saved model artifacts. There was no existing `render.yaml`.
+- Confirmed dashboard inputs resolve from project-relative `Data/processed/`
+  and `Data/analytical/` paths. The local model bundle loads with Python
+  3.14.5, scikit-learn 1.10.0, and joblib 1.6.0.
+- Confirmed the initial repository commit contained only `.gitkeep`
+  placeholders for raw/processed/analytical data directories. Added narrow
+  `.gitignore` exceptions for the cleaned CSVs, analytical CSVs, and full
+  model-artifact set needed by the hosted dashboard. Raw source CSVs remain
+  ignored.
+- Measured the runtime files needed for a fully functional deployment,
+  including all generated model artifacts: 16,951,695 bytes. Raw CSVs are not
+  required at runtime and were not selected for deployment.
+- Opened Render's official dashboard; it showed the sign-in page. No login,
+  service creation, or deployment was performed.
+- Consulted Render's Blueprint and Python-version documentation. The current
+  documentation lists Python 3.14.10 as the default; the Blueprint pins this
+  version explicitly.
+- `.venv\Scripts\python.exe -m pytest -q` — **28 passed in 35.20s**.
+- `.venv\Scripts\python.exe -m compileall -q app.py dashboard pages src` —
+  passed.
+- `.venv\Scripts\python.exe -m pip check` — passed; no broken requirements.
+- Verified exact case-sensitive local paths for the runtime CSV/model files
+  and confirmed all required files are included in the deployment changes.
+- Confirmed the saved Random Forest bundle loads locally. The Render YAML was
+  reviewed against current Render documentation but has not been validated by
+  Render's schema validator.
+
+### Files created or updated
+
+- `render.yaml` — Python web service on `main`, free plan, build/start
+  commands, `0.0.0.0:$PORT` binding, Python version, and health check.
+- `reports/deployment_guide.md` — configuration, runtime-file prerequisites,
+  official Render sign-in steps, and Blueprint deployment instructions.
+- `reports/deployment_testing_report.md` — verified repository state, local
+  readiness evidence, and pending live tests.
+- Updated `README.md` and this log with the current deployment status.
+
+### Status and blockers
+
+- No Render service, build, runtime, or live URL exists yet.
+- Manual sign-in and GitHub repository authorization are required through
+  Render's official dashboard.
+- The dashboard could not function from the initial GitHub checkout because
+  runtime files were absent. The user explicitly authorized publishing only
+  these runtime files (16,951,695 bytes); they are included in the deployment
+  preparation. Raw source CSVs remain excluded.
+- The Blueprint has not been validated by Render.
+- No analytics calculations or dashboard pages were changed.

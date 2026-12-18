@@ -1,0 +1,81 @@
+{
+  "prediction_scope": "pre-match after toss, before first ball",
+  "selected_model": "Random Forest",
+  "selected_on": "chronological validation macro-F1, then validation accuracy",
+  "outer_test_cutoff_date": "2016-04-10",
+  "validation_cutoff_date": "2014-04-29",
+  "train_start_date": "2008-04-18",
+  "train_end_date": "2016-04-09",
+  "test_end_date": "2017-05-21",
+  "train_rows": 515,
+  "validation_rows": 100,
+  "test_rows": 118,
+  "deployment_training_rows": 633,
+  "deployment_training_through": "2017-05-21",
+  "train_class_counts": {
+    "0": 276,
+    "1": 239
+  },
+  "test_class_counts": {
+    "0": 73,
+    "1": 45
+  },
+  "selected_model_test_metrics": {
+    "test_accuracy": 0.4915254237288136,
+    "test_precision_macro": 0.516332034761762,
+    "test_recall_macro": 0.5165905631659056,
+    "test_f1_macro": 0.4913793103448276
+  },
+  "confusion_matrix_labels": [
+    "team2_won",
+    "team1_won"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      43
+    ],
+    [
+      17,
+      28
+    ]
+  ],
+  "feature_columns": [
+    "team1",
+    "team2",
+    "venue",
+    "toss_decision",
+    "toss_winner_is_team1",
+    "team1_win_rate_before",
+    "team2_win_rate_before",
+    "team1_decided_matches_before",
+    "team2_decided_matches_before",
+    "head_to_head_matches_before",
+    "team1_head_to_head_win_rate_before"
+  ],
+  "categorical_features": [
+    "team1",
+    "team2",
+    "venue",
+    "toss_decision"
+  ],
+  "numeric_features": [
+    "toss_winner_is_team1",
+    "team1_win_rate_before",
+    "team2_win_rate_before",
+    "team1_decided_matches_before",
+    "team2_decided_matches_before",
+    "head_to_head_matches_before",
+    "team1_head_to_head_win_rate_before"
+  ],
+  "forbidden_post_match_columns": [
+    "final_score",
+    "innings_runs",
+    "player_of_match",
+    "result",
+    "target_runs",
+    "win_by_runs",
+    "win_by_wickets",
+    "winner"
+  ]
+}

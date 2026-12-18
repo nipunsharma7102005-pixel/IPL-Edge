@@ -30,6 +30,9 @@ complete.
 - **Phase 8 — Final audit:** complete; 28 automated tests passed, whole-project
   compilation and dependency checks passed, and final audit reports are
   available under `reports/`
+- **Phase 9 — Render deployment:** Blueprint and runtime data/model files
+  prepared for `main`; Render account authorization and live deployment remain
+  pending
 
 ## Project structure
 
@@ -92,9 +95,9 @@ directly instead:
 Place source copies in `Data/raw/` only after confirming their source and
 permitted use. Cleaning and analysis will write separate outputs to
 `Data/processed/` and `reports/`; source CSV files must not be modified or
-replaced. The existing ignore rules exclude raw, processed, and analytical
-CSV datasets. Power BI integration exports in `Data/powerbi/` are not covered
-by those ignore rules.
+replaced. The raw source CSVs remain ignored. The verified cleaned, analytical, and ML
+artifact files needed by the dashboard are explicitly tracked for deployment;
+Power BI exports in `Data/powerbi/` are tracked separately.
 
 Run the Phase 2 cleaning and analysis scripts from the project root:
 
@@ -201,3 +204,16 @@ validation details and known limitations are in
 results are described as complete only where they have been tested. Oracle
 execution, Power BI Desktop validation, PBIX creation, and deployment remain
 pending.
+
+## Render deployment
+
+The root `render.yaml` configures a Python web service on `main` with
+`pip install -r requirements.txt` and a Streamlit command that binds to
+`0.0.0.0:$PORT`. Deployment instructions and the test checklist are in
+[`reports/deployment_guide.md`](reports/deployment_guide.md) and
+[`reports/deployment_testing_report.md`](reports/deployment_testing_report.md).
+
+The cleaned/analytical CSVs and model artifacts required by the running
+dashboard are included in the deployment commit. The runtime set is about
+16.2 MiB. Raw source CSVs are not needed at runtime and remain excluded.
+Render authentication is pending; no service or live URL has been created.
